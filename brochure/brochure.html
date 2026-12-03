@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brochure | Frontline Professional Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Tri-fold, US Letter landscape (11 x 8.5in) + 0.125in bleed on every side.
+     Sheet 1 = outside (inside flap | back panel | front cover)
+     Sheet 2 = inside  (panel 1 | panel 2 | panel 3) */
+  @page { size: 11.25in 8.75in; margin: 0; }
+
+  :root {
+    --black: #0a0b0d;
+    --charcoal: #15171b;
+    --panel: #1c1f24;
+    --gold: #c9a46a;
+    --gold-dark: #8a6a3b;
+    --gold-light: #e2c48f;
+    --silver: #d4d7db;
+    --silver-dim: #a3a8b0;
+    --ink: #1e2126;
+    --muted: #555b65;
+    --line: #dcdad5;
+    --bg-alt: #f4f2ee;
+    --head: "Montserrat", Helvetica, Arial, sans-serif;
+    --body: "Source Sans 3", Helvetica, Arial, sans-serif;
+    --bleed: 0.125in;
+    --pad: 0.36in;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: var(--body); font-size: 9.6pt; line-height: 1.45; color: var(--ink); }
+
+  .sheet {
+    width: 11.25in;
+    height: 8.75in;
+    display: grid;
+    /* outer panels carry the bleed */
+    grid-template-columns: 3.7917in 3.6667in 3.7917in;
+    page-break-after: always;
+    overflow: hidden;
+  }
+  .sheet:last-child { page-break-after: auto; }
+
+  .panel {
+    position: relative;
+    overflow: hidden;
+    padding: calc(var(--bleed) + var(--pad)) var(--pad);
+  }
+  .panel.left  { padding-left: calc(var(--bleed) + var(--pad)); }
+  .panel.right { padding-right: calc(var(--bleed) + var(--pad)); }
+
+  .dark {
+    background:
+      radial-gradient(ellipse at 30% 0%, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0) 55%),
+      linear-gradient(170deg, #1b1d22 0%, var(--black) 75%);
+    color: var(--silver-dim);
+  }
+  .light { background: #fff; }
+  .alt { background: var(--bg-alt); }
+
+  .gold-bar {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    height: calc(var(--bleed) + 0.07in);
+    background: linear-gradient(90deg, #9c7640 0%, #e2c48f 50%, #9c7640 100%);
+  }
+
+  .eyebrow {
+    display: block;
+    font-family: var(--head); font-weight: 600; font-size: 6.6pt;
+    letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--gold-dark); margin-bottom: 6px;
+  }
+  .dark .eyebrow { color: var(--gold); }
+
+  h2 {
+    font-family: var(--head); font-weight: 600; font-size: 15pt; line-height: 1.2;
+    color: var(--ink); margin: 0 0 10px;
+  }
+  .dark h2 { color: #fff; }
+
+  h3 {
+    font-family: var(--head); font-weight: 600; font-size: 8.6pt;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink); margin: 0 0 4px;
+  }
+  .dark h3 { color: #fff; }
+
+  p { margin: 0 0 8px; }
+
+  .rule { width: 0.5in; height: 1.5px; flex-shrink: 0; background: var(--gold); margin: 12px 0 14px; }
+
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { position: relative; padding-left: 13px; margin-bottom: 3px; }
+  li::before {
+    content: ""; position: absolute; left: 1px; top: 0.6em;
+    width: 4.5px; height: 4.5px; background: var(--gold); transform: rotate(45deg);
+  }
+
+  /* ---------- Front cover ---------- */
+  .cover { display: flex; flex-direction: column; text-align: center; }
+  .cover .top { margin-top: 0.85in; }
+  .cover .mark { width: 1.45in; display: block; margin: 0 auto 0.28in; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.6)); }
+  .wordmark {
+    font-family: var(--head); font-weight: 500; font-size: 23pt; letter-spacing: 0.28em;
+    padding-left: 0.28em; /* balance trailing letter-spacing */
+    background: linear-gradient(180deg, #ffffff 0%, #d4d7db 55%, #9a9fa7 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    line-height: 1;
+  }
+  .subword {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin-top: 9px; white-space: nowrap;
+    font-family: var(--head); font-weight: 500; font-size: 6.8pt; letter-spacing: 0.26em;
+    text-transform: uppercase; color: var(--gold);
+  }
+  .subword::before, .subword::after { content: ""; width: 0.22in; height: 1px; background: var(--gold-dark); }
+  .cover .tag {
+    margin-top: 0.3in; white-space: nowrap;
+    font-family: var(--head); font-size: 6.4pt; letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--silver);
+  }
+  .cover .bottom { margin-top: auto; margin-bottom: 0.2in; }
+  .cover .lines {
+    font-family: var(--head); font-weight: 600; font-size: 7.6pt; letter-spacing: 0.22em;
+    text-transform: uppercase; color: #fff; line-height: 2.1;
+  }
+  .cover .lines span { color: var(--gold); padding: 0 6px; }
+  .cover .serving { margin-top: 10px; font-size: 9pt; color: var(--silver-dim); }
+
+  /* ---------- Back panel ---------- */
+  .back { display: flex; flex-direction: column; }
+  .qr-box {
+    width: 1.55in; margin: 4px auto 0;
+    background: #fff; border-radius: 8px; padding: 0.04in;
+    box-shadow: 0 0 0 1.5px var(--gold);
+  }
+  .qr-box img { width: 100%; display: block; }
+  .scan {
+    text-align: center; margin-top: 8px;
+    font-family: var(--head); font-size: 6.4pt; letter-spacing: 0.26em; text-transform: uppercase;
+    color: var(--gold);
+  }
+  .contact-list { margin-top: 0.3in; }
+  .contact-list div { padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .contact-list div:last-child { border-bottom: 0; }
+  .contact-list dt {
+    font-family: var(--head); font-weight: 600; font-size: 6.2pt; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--gold);
+  }
+  .contact-list dd { margin: 2px 0 0; color: var(--silver); font-size: 10pt; }
+  .back .data {
+    margin-top: auto; margin-bottom: 0.2in;
+    border: 1px solid rgba(255,255,255,0.12); border-top: 2px solid var(--gold);
+    background: rgba(255,255,255,0.03);
+    padding: 12px 14px;
+  }
+  .back .data .row { display: flex; justify-content: space-between; padding: 3px 0; font-size: 9pt; }
+  .back .data .row b { color: var(--silver); font-weight: 600; }
+  .back .data .row span { color: #fff; letter-spacing: 0.04em; }
+
+  /* ---------- Inside flap (Why Frontline) ---------- */
+  .value { padding: 10px 0 10px 14px; border-left: 2px solid var(--gold); margin-bottom: 20px; }
+  .value p { font-size: 10.2pt; }
+  .value h3 { color: #fff; }
+  .value p { margin: 0; color: var(--silver-dim); }
+  .flap .diff li { color: var(--silver); margin-bottom: 7px; font-size: 10pt; }
+  .flap .diff strong { color: #fff; font-weight: 600; }
+
+  /* ---------- Inside panels ---------- */
+  .lead { font-size: 11.4pt; line-height: 1.5; color: var(--ink); }
+  .about p.muted { font-size: 10.2pt; line-height: 1.55; }
+  .muted { color: var(--muted); }
+
+  .checklist li { margin-bottom: 5px; }
+
+  .engage { margin-top: 0.2in; }
+  .engage .item {
+    background: #fff; border: 1px solid var(--line); border-top: 2px solid var(--gold);
+    padding: 9px 12px; margin-bottom: 9px; font-size: 9.8pt; line-height: 1.42;
+  }
+  .engage .item h3 { font-size: 7.6pt; margin-bottom: 2px; }
+
+  .service { margin-bottom: 0.42in; }
+  .service:last-child { margin-bottom: 0; }
+  .service-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .service-head .icon {
+    width: 0.42in; height: 0.42in; flex-shrink: 0;
+    border-radius: 50%; background: var(--charcoal);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 0 1.5px var(--gold);
+  }
+  .service-head .icon svg { width: 0.22in; height: 0.22in; color: var(--gold); }
+  .service-head .num {
+    font-family: var(--head); font-size: 6.4pt; letter-spacing: 0.24em; color: var(--gold-dark);
+  }
+  .service-head h2 { font-size: 14.5pt; margin: 0; }
+  .service p.intro { color: var(--muted); font-size: 10.2pt; margin-bottom: 8px; }
+  .service li { font-size: 10.2pt; margin-bottom: 5px; }
+
+  .naics-strip {
+    margin-top: 0.36in; padding: 12px 14px;
+    background: var(--charcoal); color: var(--silver-dim);
+    border-top: 2px solid var(--gold);
+    font-size: 9.6pt; line-height: 1.5;
+  }
+
+  .about { display: flex; flex-direction: column; }
+  .callout {
+    margin-top: auto; margin-bottom: 0.05in;
+    background: var(--charcoal); color: var(--silver-dim);
+    border-left: 3px solid var(--gold);
+    padding: 14px 16px; display: flex; align-items: center; gap: 12px;
+  }
+  .callout img { width: 0.5in; flex-shrink: 0; }
+  .callout strong { display: block; font-family: var(--head); font-weight: 600; font-size: 9.6pt; color: #fff; letter-spacing: 0.04em; margin-bottom: 2px; }
+  .callout span { font-size: 9.4pt; color: var(--gold-light); }
+  .naics-strip b { color: #fff; font-weight: 600; }
+  .naics-strip .eyebrow { color: var(--gold); margin-bottom: 4px; }
+</style>
+</head>
+<body>
+
+<!-- ================= OUTSIDE ================= -->
+<section class="sheet">
+
+  <!-- Inside flap: Why Frontline -->
+  <div class="panel left dark flap">
+    <span class="eyebrow">Why Frontline</span>
+    <h2>How we work</h2>
+    <div class="rule"></div>
+
+    <div class="value">
+      <h3>Strategic</h3>
+      <p>We start by understanding the mission, then plan the people, products, and processes needed to deliver it.</p>
+    </div>
+    <div class="value">
+      <h3>Reliable</h3>
+      <p>We operate with integrity and accountability, communicate clearly, and stand behind every commitment.</p>
+    </div>
+    <div class="value">
+      <h3>Mission Driven</h3>
+      <p>Solutions that move missions forward, with defined processes and quality checks at every step.</p>
+    </div>
+
+    <span class="eyebrow" style="margin-top:0.22in;">Our Commitments</span>
+    <ul class="diff">
+      <li><strong>Single point of contact</strong> for every engagement</li>
+      <li><strong>Compliance</strong> with applicable federal acquisition requirements</li>
+      <li><strong>Flexible support models</strong> for government and commercial buyers</li>
+      <li><strong>Transparent reporting</strong> and quality control throughout performance</li>
+    </ul>
+    <div class="gold-bar"></div>
+  </div>
+
+  <!-- Back panel: contact -->
+  <div class="panel dark back">
+    <span class="eyebrow">Get in Touch</span>
+    <h2>Have a requirement?</h2>
+    <p>Tell us what you need. Request a quote, a capability statement, or a teaming conversation, and we will respond promptly with next steps.</p>
+
+    <div class="qr-box"><img src="../qr-code/frontline-qr-logo.svg" alt="QR code to www.frontlineps-usa.com"></div>
+    <div class="scan">Scan to visit our website</div>
+
+    <dl class="contact-list">
+      <div><dt>Email</dt><dd>gcostas@frontlineps-usa.com</dd></div>
+      <div><dt>Website</dt><dd>www.frontlineps-usa.com</dd></div>
+      <div><dt>Business Hours</dt><dd>Monday &ndash; Friday, 8:00 a.m. &ndash; 5:00 p.m.</dd></div>
+    </dl>
+
+    <div class="data">
+      <span class="eyebrow" style="margin-bottom:4px;">Company Data</span>
+      <div class="row"><b>UEI</b><span>YMBHWZ1SC534</span></div>
+      <div class="row"><b>CAGE Code</b><span>24MU7</span></div>
+      <div class="row"><b>Primary NAICS</b><span>541614</span></div>
+    </div>
+    <div class="gold-bar"></div>
+  </div>
+
+  <!-- Front cover -->
+  <div class="panel right dark cover">
+    <div class="top">
+      <img class="mark" src="../images/logo-mark.svg" alt="">
+      <div class="wordmark">FRONTLINE</div>
+      <div class="subword">Professional Solutions</div>
+      <div class="tag">Strategic. Reliable. Mission Driven.</div>
+    </div>
+    <div class="bottom">
+      <div class="lines">Logistics<span>&#9670;</span>Staffing<br>Product Sourcing<span>&#9670;</span>Consulting</div>
+      <div class="serving">Serving Federal, State, Local &amp; Commercial Clients</div>
+    </div>
+    <div class="gold-bar"></div>
+  </div>
+</section>
+
+<!-- ================= INSIDE ================= -->
+<section class="sheet">
+
+  <!-- Panel 1: About -->
+  <div class="panel left alt about">
+    <span class="eyebrow">About Us</span>
+    <h2>A dependable partner on the front line</h2>
+    <div class="rule"></div>
+    <p class="lead">Frontline Professional Solutions is a contractor serving federal, state, and local government agencies as well as commercial organizations.</p>
+    <p class="muted">We provide practical, scalable support that lets our clients focus on their core mission while we handle the people, products, and processes behind it. Our approach is straightforward: understand the requirement, assign accountable leadership, communicate clearly, and deliver what we promise.</p>
+
+    <div class="engage">
+      <span class="eyebrow">Flexible ways to engage</span>
+      <div class="item"><h3>Government Agencies</h3>Federal, state, and local requirements through open-market purchases, subcontracts, and other available contract vehicles.</div>
+      <div class="item"><h3>Prime Contractors</h3>A dependable subcontractor that adds capacity and capability to your proposals and programs.</div>
+      <div class="item"><h3>Commercial Clients</h3>The same discipline and accountability for commercial engagements of every size.</div>
+    </div>
+
+    <div class="callout">
+      <img src="../images/logo-mark.svg" alt="">
+      <div><strong>Ready to support your mission.</strong><span>www.frontlineps-usa.com</span></div>
+    </div>
+  </div>
+
+  <!-- Panel 2: Logistics + Staffing -->
+  <div class="panel light">
+    <span class="eyebrow">Our Services</span>
+    <div class="rule" style="margin-top:6px;"></div>
+
+    <div class="service">
+      <div class="service-head">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 6h13v10H1zM14 10h4l4 4v2h-8z"/><circle cx="5.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg></div>
+        <div><div class="num">01</div><h2>Logistics</h2></div>
+      </div>
+      <p class="intro">End-to-end support that moves materials and equipment where they need to be, when they need to be there.</p>
+      <ul>
+        <li>Transportation planning and freight coordination</li>
+        <li>Warehousing, storage, and distribution support</li>
+        <li>Inventory management and asset tracking</li>
+        <li>Receiving, kitting, packaging, and shipping</li>
+        <li>Supply chain analysis and vendor coordination</li>
+        <li>Surge and contingency logistics support</li>
+      </ul>
+    </div>
+
+    <div class="service">
+      <div class="service-head">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="7" r="3.5"/><path d="M2 21v-1a7 7 0 0 1 14 0v1"/><circle cx="17.5" cy="8.5" r="2.5"/><path d="M18 14a5 5 0 0 1 4 5v2"/></svg></div>
+        <div><div class="num">02</div><h2>Staffing</h2></div>
+      </div>
+      <p class="intro">Qualified personnel to fill critical roles, scaled to your requirement and screened to your standards.</p>
+      <ul>
+        <li>Administrative and clerical support staff</li>
+        <li>Technical, professional, and subject-matter experts</li>
+        <li>Temporary, temp-to-hire, and long-term placements</li>
+        <li>Surge staffing for peak workloads and special projects</li>
+        <li>Candidate screening, onboarding, and workforce management</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Panel 3: Sourcing + Consulting + NAICS -->
+  <div class="panel right light">
+    <span class="eyebrow" style="visibility:hidden;">Our Services</span>
+    <div class="rule" style="margin-top:6px;visibility:hidden;"></div>
+
+    <div class="service">
+      <div class="service-head">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></div>
+        <div><div class="num">03</div><h2>Product Sourcing</h2></div>
+      </div>
+      <p class="intro">Reliable procurement backed by supplier vetting and delivery follow-through.</p>
+      <ul>
+        <li>Equipment, supplies, and commodity procurement</li>
+        <li>Supplier identification, vetting, and price comparison</li>
+        <li>Attention to sourcing requirements (e.g., TAA, Buy American)</li>
+        <li>Order tracking, expediting, and delivery coordination</li>
+        <li>Recurring and bulk purchase programs</li>
+      </ul>
+    </div>
+
+    <div class="service">
+      <div class="service-head">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <div><div class="num">04</div><h2>Consulting</h2></div>
+      </div>
+      <p class="intro">Practical advisory and management support that strengthens programs and day-to-day operations.</p>
+      <ul>
+        <li>Program and project management support</li>
+        <li>Business process analysis and improvement</li>
+        <li>Operations, logistics, and supply chain advisory</li>
+        <li>Acquisition and contract support services</li>
+        <li>Reporting, documentation, and performance metrics</li>
+      </ul>
+    </div>
+
+    <div class="naics-strip">
+      <span class="eyebrow">NAICS Codes</span>
+      <b>541614</b> (Primary) &middot; <b>541611</b> &middot; <b>541618</b> &middot; <b>541990</b> &middot; <b>561210</b>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
