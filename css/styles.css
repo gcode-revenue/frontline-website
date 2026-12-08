@@ -389,6 +389,89 @@ p { margin: 0 0 1em; }
   font-size: 1.1rem;
 }
 
+/* ---------- Capability statement feature ---------- */
+
+.capability {
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--line);
+  padding: 56px 0;
+  scroll-margin-top: 12px;
+}
+
+.capability-card {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 48px;
+  align-items: center;
+  background: linear-gradient(135deg, #1d2025 0%, var(--charcoal) 45%, var(--black) 100%);
+  border: 1px solid var(--gold-dark);
+  border-top: 3px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 40px 48px;
+  box-shadow: 0 18px 40px rgba(10, 11, 13, 0.25);
+}
+
+.capability-preview {
+  display: block;
+  transform: rotate(-2.5deg);
+  transition: transform 0.2s ease;
+}
+
+.capability-preview:hover,
+.capability-preview:focus {
+  transform: rotate(0deg) scale(1.02);
+}
+
+.capability-preview img {
+  display: block;
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+}
+
+.capability-body {
+  color: var(--silver-dim);
+}
+
+.capability-body .eyebrow {
+  color: var(--gold);
+}
+
+.capability-body h2 {
+  color: #fff;
+  font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+}
+
+.capability-body p {
+  max-width: 520px;
+  font-size: 1.1rem;
+}
+
+.btn-lg {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 18px 30px;
+  font-size: 0.9rem;
+  box-shadow: 0 8px 22px rgba(201, 164, 106, 0.3);
+}
+
+.btn-lg svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.capability-body .capability-note {
+  margin: 16px 0 0;
+  font-size: 0.9rem;
+}
+
+.capability-note a {
+  color: var(--gold);
+}
+
 /* ---------- Sections ---------- */
 
 .section {
@@ -830,6 +913,17 @@ textarea {
 }
 
 @media (max-width: 800px) {
+  .capability { padding: 40px 0; }
+  .capability-card {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 32px 22px;
+    text-align: center;
+  }
+  .capability-preview { max-width: 210px; margin: 0 auto; }
+  .capability-body p { margin-left: auto; margin-right: auto; }
+  .btn-lg { width: 100%; justify-content: center; padding: 18px 16px; letter-spacing: 0.1em; }
+
   .nav-toggle-label {
     display: block;
   }
