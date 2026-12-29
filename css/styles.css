@@ -389,6 +389,134 @@ p { margin: 0 0 1em; }
   font-size: 1.1rem;
 }
 
+/* ---------- SDVOSB / SBA certification ---------- */
+
+.topbar-cert strong {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 auto 22px;
+  padding: 9px 18px;
+  font-family: var(--head);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--gold-light, #e2c48f);
+  background: rgba(201, 164, 106, 0.1);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+}
+
+.hero-badge svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--gold);
+}
+
+.hero-badge-left {
+  margin: 22px 0 0;
+}
+
+.credentials {
+  background: linear-gradient(180deg, #16181c 0%, var(--black) 100%);
+  border-top: 1px solid var(--gold-dark);
+  border-bottom: 1px solid var(--gold-dark);
+  padding: 60px 0 52px;
+  text-align: center;
+}
+
+.credentials-head {
+  max-width: 760px;
+  margin: 0 auto 36px;
+}
+
+.credentials .eyebrow {
+  color: var(--gold);
+}
+
+.credentials h2 {
+  color: #fff;
+  font-size: clamp(1.45rem, 3.2vw, 2.1rem);
+  margin: 0;
+}
+
+.credentials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  text-align: left;
+}
+
+.cred {
+  background: var(--panel);
+  border: 1px solid var(--panel-line);
+  border-top: 2px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 28px 26px;
+  color: var(--silver-dim);
+}
+
+.cred h3 {
+  color: #fff;
+  font-size: 0.95rem;
+  margin: 0 0 8px;
+}
+
+.cred p {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.cred-icon {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--charcoal);
+  box-shadow: 0 0 0 1.5px var(--gold);
+  color: var(--gold);
+}
+
+.cred-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.credentials-ids {
+  margin: 30px 0 0;
+  font-family: var(--head);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--silver-dim);
+}
+
+.credentials-ids strong {
+  color: var(--gold-light, #e2c48f);
+  font-weight: 600;
+}
+
+.footer-cert {
+  font-family: var(--head);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.7;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
 /* ---------- Capability statement feature ---------- */
 
 .capability {
@@ -913,6 +1041,9 @@ textarea {
 }
 
 @media (max-width: 800px) {
+  .credentials { padding: 44px 0 40px; }
+  .credentials-grid { grid-template-columns: 1fr; }
+  .hero-badge { font-size: 0.64rem; letter-spacing: 0.1em; padding: 9px 14px; text-align: left; }
   .capability { padding: 40px 0; }
   .capability-card {
     grid-template-columns: 1fr;
